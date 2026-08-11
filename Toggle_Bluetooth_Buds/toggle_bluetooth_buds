@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Required parameters:
+# @raycast.schemaVersion 1
+# @raycast.title Toggle Pixel Buds
+# @raycast.mode silent
+
+# Optional parameters:
+# @raycast.icon 🎧
+# @raycast.packageName Bluetooth
+
+BLUEUTIL=/opt/homebrew/bin/blueutil
+BUDS=0c-c4-13-fc-29-2d
+
+if [ "$("$BLUEUTIL" --is-connected "$BUDS")" = "1" ]; then
+  "$BLUEUTIL" --disconnect "$BUDS" && echo "Pixel Buds disconnected"
+else
+  if "$BLUEUTIL" --connect "$BUDS" 2>/dev/null; then
+    echo "Pixel Buds connected ✓"
+  else
+    echo "Couldn't reach Pixel Buds — open the case or take them out"
+    exit 1
+  fi
+fi
